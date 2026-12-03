@@ -4,6 +4,7 @@ import { ApiError } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 import { MiniCalendar } from "./MiniCalendar";
 import { NotificationBell } from "./NotificationBell";
+import logo from "../assets/leonardo-logo.png";
 
 export function Layout() {
   const { user, logout } = useAuth();
@@ -53,8 +54,7 @@ export function Layout() {
           >
             {navOpen ? "Close" : "Menu"}
           </button>
-          {/* Text logo until the official logo file is added (never redraw the logo). */}
-          <span className="logo-text">LEONARDO HOTELS</span>
+          <img className="logo" src={logo} alt="Leonardo Hotels" width={48} height={48} />
           <span className="app-title">
             Onboarding Tracker <span className="app-version">v{__APP_VERSION__}</span>
           </span>

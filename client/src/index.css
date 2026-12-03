@@ -87,10 +87,12 @@ button {
   min-width: 0;
 }
 
-.logo-text {
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
+/* Official logo: square, never recolored or distorted (Leonardo design skill). */
+.logo {
+  display: block;
+  flex-shrink: 0;
+  height: 48px;
+  width: 48px;
 }
 
 .app-title {
@@ -258,10 +260,10 @@ button {
   border-top: 3px solid var(--lh-red);
 }
 
-.login-card .logo-text {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.85rem;
+.login-card .logo {
+  height: 56px;
+  width: 56px;
+  margin-bottom: 0.75rem;
 }
 
 /* ---------- Buttons ---------- */
@@ -602,9 +604,9 @@ textarea::placeholder {
     gap: 0.5rem;
   }
 
-  .logo-text {
-    font-size: 0.78rem;
-    letter-spacing: 0.04em;
+  .app-header .logo {
+    height: 36px;
+    width: 36px;
   }
 
   .app-header-right {

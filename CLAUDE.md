@@ -58,10 +58,7 @@ mode via `prefers-color-scheme`.
   browser-locale dates (the skill says German/TT.MM.JJJJ), and the skill's
   "standalone single HTML file, no network calls" rule doesn't apply (this is
   a client/server app).
-- **Logo:** the official Leonardo logo file isn't in the repo, so the header
-  and login page show the neutral text logo "LEONARDO HOTELS" (`Layout.tsx`,
-  `Login.tsx`). Replace it with the official PNG (never redraw or recolor it)
-  once the file is available.
+- **Logo:** the official Leonardo logo (square PNG) lives in `client/src/assets/leonardo-logo.png` and is used in the header (48 px, 36 px on phones) and on the login page (`Layout.tsx`, `Login.tsx`). Never redraw, recolor or distort it. For large or print use, get a vector/larger file from the brand portal (the PNG is only 225 px).
 
 ## Version
 

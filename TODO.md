@@ -8,7 +8,7 @@
 - Geprüft im Browser: Desktop, 375 px (kein horizontales Scrollen), Dark Mode, Login, Locations, Daily Report, Mitarbeiter, Setup > Task templates.
 
 **Offen**
-- Offizielles Leonardo-Logo (PNG) fehlt im Projekt, bis dahin Textlogo "LEONARDO HOTELS" in Header und Login.
+- ~~Offizielles Leonardo-Logo~~ erledigt (2026-12-03): `client/src/assets/leonardo-logo.png` in Header und Login, geprüft auf Desktop und 375 px.
 - Nicht einzeln angesehen: Notifications-Seite und Dropdown der Glocke, Setup > Users/Locations/Settings, Task-Detailseite auf dem Handy. Sie nutzen dieselben Klassen, ein kurzer Blick fehlt aber.
 - ~~Versionsnummer nach dem Umbau~~ erledigt: auf 0.3.0 angehoben (MINOR, neue Optik), nach Go des Projektinhabers.
 - ~~Server-Startpfad~~ erledigt: `.replit` (Deployment `run`) und `server/package.json` (`start`, `main`) zeigen jetzt auf `dist/src/index.js`, Start lokal geprüft. Auslieferung des Client-Builds eingebaut (`server/src/index.ts`: statische Dateien aus `client/dist` plus SPA-Fallback, ausgenommen `/api`, `/uploads`, `/assets`). Deployment-`run` setzt `PORT=5000` und `NODE_ENV=production`. Lokal geprüft, in Replit noch nicht.

@@ -2,6 +2,7 @@ import { FormEvent, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ApiError } from "../api/client";
+import logo from "../assets/leonardo-logo.png";
 
 export function Login() {
   const { user, login } = useAuth();
@@ -30,7 +31,7 @@ export function Login() {
   return (
     <div className="login-wrap">
       <form className="card login-card" onSubmit={handleSubmit}>
-        <span className="logo-text">LEONARDO HOTELS</span>
+        <img className="logo" src={logo} alt="Leonardo Hotels" width={56} height={56} />
         <h2 style={{ marginTop: 0 }}>Onboarding Tracker</h2>
         <div className="form-field" style={{ marginBottom: "0.85rem" }}>
           <label htmlFor="email">Email</label>
