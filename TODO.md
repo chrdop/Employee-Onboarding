@@ -12,7 +12,8 @@
 - Nicht einzeln angesehen: Notifications-Seite und Dropdown der Glocke, Setup > Users/Locations/Settings, Task-Detailseite auf dem Handy. Sie nutzen dieselben Klassen, ein kurzer Blick fehlt aber.
 - ~~Versionsnummer nach dem Umbau~~ erledigt: auf 0.3.0 angehoben (MINOR, neue Optik), nach Go des Projektinhabers.
 - ~~Server-Startpfad~~ erledigt: `.replit` (Deployment `run`) und `server/package.json` (`start`, `main`) zeigen jetzt auf `dist/src/index.js`, Start lokal geprüft. Auslieferung des Client-Builds eingebaut (`server/src/index.ts`: statische Dateien aus `client/dist` plus SPA-Fallback, ausgenommen `/api`, `/uploads`, `/assets`). Deployment-`run` setzt `PORT=5000` und `NODE_ENV=production`. Lokal geprüft, in Replit noch nicht.
-- Weiter offen aus früher: Replit-Secrets und Migration, Doku-Abschnitt "Veröffentlichung", README (Port 5000).
+- ~~Doku-Abschnitt "Veröffentlichung"~~ erledigt (CLAUDE.md, mit Release-Checkliste). Version auf 0.3.1 angehoben (PATCH: Startpfad, Client-Auslieferung, Logo).
+- Weiter offen aus früher: Replit-Secrets und Migration, erster echter Deployment-Lauf in Replit, README (Port 5000).
 
 **Wo weitermachen:** kurzer Blick auf die nicht geprüften Seiten, dann Version/Startpfad.
 

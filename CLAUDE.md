@@ -63,7 +63,7 @@ mode via `prefers-color-scheme`.
 ## Version
 
 Schema MAJOR.MINOR.PATCH, **single source: `version` in the root
-`package.json`** (currently 0.3.0). `client/vite.config.ts` reads it at build
+`package.json`** (currently 0.3.1). `client/vite.config.ts` reads it at build
 time and injects `__APP_VERSION__`, shown as `vX.Y.Z` in the header
 (`Layout.tsx`). The `version` fields in `client/package.json` and
 `server/package.json` are not used and not maintained — don't bump or read
@@ -227,6 +227,45 @@ The client dev port is **5000**, not Vite's default 5173 — `client/vite.config
 and `.replit` were changed together to match Replit's expected port; keep
 `.claude/launch.json` in sync with whichever port `vite.config.ts` actually
 specifies.
+
+## Publishing (Veröffentlichung)
+
+Published as a Replit **Autoscale** deployment, configured in the `[deployment]`
+block of `.replit`:
+
+- `build = ["npm", "run", "build"]` — builds both workspaces (server: `tsc` +
+  `prisma generate`; client: `tsc` + `vite build` into `client/dist`).
+- `run = ["sh", "-c", "PORT=5000 NODE_ENV=production node server/dist/src/index.js"]`
+  — one process delivers API **and** UI. The compiled server entry is
+  `server/dist/src/index.js` (tsconfig `rootDir: "."`), **not** `dist/index.js`;
+  `server/package.json` `start`/`main` use the same path. Port 5000 is the one
+  `.replit` maps to external 80.
+- `server/src/index.ts` serves `client/dist` as static files plus an SPA fallback
+  (every other GET gets `index.html`, except `/api`, `/uploads`, `/assets`, which
+  404 properly). It looks for the build next to both `src` (tsx) and `dist/src`
+  (compiled) and only warns at startup if none exists, so dev with Vite on 5000
+  is unaffected. In dev the Vite proxy still forwards `/api` and `/uploads`.
+- `NODE_ENV=production` makes the auth cookie `secure`: login only sticks over
+  HTTPS (fine for the deployment, but a plain `http://` test with that setting
+  will look like a login failure).
+
+**Secrets** (Replit Secrets, never in `.replit` or code): `DATABASE_URL`,
+`JWT_SECRET`, `CREDENTIAL_ENCRYPTION_KEY`. The server warns at startup (names
+only) when the two keys fall back to their public dev defaults. Set the
+encryption key **before** real resource passwords are stored; changing it later
+makes stored passwords undecryptable.
+
+**Release checklist (each version):**
+1. `npm version <x.y.z> --no-git-tag-version` at the repo root, update the
+   "currently x.y.z" in the Version section, `npm run typecheck` + `npm run build`.
+2. Note it in `TODO.md`, commit, push.
+3. On Replit: `git pull`; if the schema changed, `npx prisma migrate deploy` and
+   `npx prisma generate` against *that* database (a deploy does not run
+   migrations); full restart / republish.
+4. Check that the header shows the new `vX.Y.Z`.
+
+Status: the start path and static serving were verified locally only
+(2026-12-03); the first real Replit deployment run is still to be confirmed.
 
 ## Working with `Bugs/*.odt` feedback files
 
