@@ -19,3 +19,6 @@ server/prisma/seed-contacts.local.json
 # Source spreadsheets contain real staff names/emails; the data they provide
 # is already baked into server/prisma/seed.ts. Keep the raw files local-only.
 *.xlsx
+
+# Local reference documents (source spreadsheets, brand files); not part of the repo.
+dokumente/
